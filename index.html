@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="完成 40 道结构化问题，探索你的 MBTI 人格偏好并生成可视化分析报告。">
+  <title>MBTI 人格探索测试</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <header class="site-header no-print">
+    <a class="brand" href="#home" aria-label="MBTI 人格探索首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Mind<span>Atlas</span></span>
+    </a>
+    <nav class="main-nav" aria-label="主要导航">
+      <a href="#home" data-nav="home">探索</a>
+      <a href="#types" data-nav="types">人格图鉴</a>
+      <a href="#history" data-nav="history">历史</a>
+    </nav>
+    <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </header>
+
+  <main id="mainContent">
+    <section class="view home-view is-active" id="homeView" data-view="home" aria-labelledby="homeTitle">
+      <div class="hero-shell">
+        <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span>PERSONALITY DISCOVERY</div>
+          <h1 id="homeTitle">MBTI<br><em>人格探索测试</em></h1>
+          <p class="hero-lead">探索你的思维方式、行为模式和潜在人格优势，得到一份真正与你有关的可视化报告。</p>
+          <div class="hero-actions">
+            <button class="primary-button large" id="startTestButton" type="button">
+              <span id="startButtonLabel">开始测试</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button class="text-button hidden" id="restartHomeButton" type="button">重新开始</button>
+          </div>
+          <p class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>答案仅保存在你的设备中</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+          <div class="prism"><span>M</span><i></i></div>
+          <div class="type-chip chip-a">INTJ</div><div class="type-chip chip-b">ENFP</div><div class="type-chip chip-c">ISFJ</div><div class="type-chip chip-d">ENTP</div>
+        </div>
+      </div>
+      <div class="fact-band" aria-label="测试信息">
+        <div><strong>约 5</strong><span>分钟完成</span></div>
+        <div><strong>40</strong><span>道结构化问题</span></div>
+        <div><strong>16</strong><span>种人格画像</span></div>
+        <div><strong>1</strong><span>份专属报告</span></div>
+      </div>
+      <div class="home-preview section-inner">
+        <div class="section-heading">
+          <div><span class="section-kicker">A CLEARER SELF-PORTRAIT</span><h2>不止四个字母</h2></div>
+          <p>用倾向比例、行为信号与关系模式，还原更有层次的你。</p>
+        </div>
+        <div class="preview-layout">
+          <article class="preview-report">
+            <span class="mini-label">个性化洞察</span>
+            <p>“你不是标签的标准答案。接近中线的维度，往往正是你适应不同情境的能力来源。”</p>
+            <div class="signal-row"><span>思维模式</span><span>工作方式</span><span>关系倾向</span></div>
+          </article>
+          <div class="preview-bars" aria-hidden="true">
+            <div><span>E</span><i style="--value: 38%"></i><span>I</span></div>
+            <div><span>S</span><i style="--value: 64%"></i><span>N</span></div>
+            <div><span>T</span><i style="--value: 72%"></i><span>F</span></div>
+            <div><span>J</span><i style="--value: 57%"></i><span>P</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer section-inner">本测试用于自我探索与日常交流，不构成医学、临床心理或职业诊断。</p>
+    </section>
+
+    <section class="view test-view" id="testView" data-view="test" aria-labelledby="questionText">
+      <div class="test-shell">
+        <div class="test-topline">
+          <button class="icon-button" id="exitTestButton" type="button" aria-label="退出测试" title="退出测试">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="test-progress-copy"><span id="questionCounter">第 1 / 40 题</span><strong id="progressPercent">3%</strong></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="1"><i id="progressBar"></i></div>
+        <article class="question-card" id="questionCard">
+          <span class="question-dimension" id="questionDimension">能量倾向</span>
+          <h1 id="questionText"></h1>
+          <div class="choice-list" id="choiceList"></div>
+        </article>
+        <div class="test-footer">
+          <button class="secondary-button" id="previousQuestionButton" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>上一题
+          </button>
+          <span>选择更接近真实状态的一项</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="view result-view" id="resultView" data-view="result" aria-labelledby="resultHeading">
+      <canvas id="celebrationCanvas" class="celebration-canvas no-print" aria-hidden="true"></canvas>
+      <div class="result-header section-inner">
+        <div><span class="section-kicker">YOUR PERSONALITY PORTRAIT</span><h1 id="resultHeading">你的人格探索报告</h1><p id="resultDate"></p></div>
+        <div class="result-actions no-print">
+          <button class="secondary-button" id="printReportButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>打印报告</button>
+          <button class="primary-button" id="shareCardButton" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>生成人格卡</button>
+        </div>
+      </div>
+      <div class="result-showcase section-inner">
+        <div class="personality-card-wrap">
+          <article class="personality-card" id="personalityCard">
+            <div class="card-noise"></div><div class="card-shine"></div>
+            <div class="card-top"><span>PERSONALITY / 16</span><span id="cardGroup"></span></div>
+            <div class="card-symbol" id="cardSymbol"></div>
+            <div class="card-content"><span id="cardTitle"></span><strong id="cardType"></strong><h2 id="cardName"></h2><div id="cardKeywords" class="card-keywords"></div></div>
+            <div class="card-footer-mark">MIND ATLAS <span>·</span> PERSONALITY PORTRAIT</div>
+          </article>
+        </div>
+        <article class="radar-panel report-surface">
+          <div class="panel-heading"><div><span class="mini-label">认知倾向</span><h2>四维人格雷达</h2></div><span id="balanceBadge" class="balance-badge"></span></div>
+          <canvas id="radarCanvas" width="640" height="520" aria-label="四维人格雷达图"></canvas>
+        </article>
+      </div>
+      <div class="dimension-section section-inner">
+        <div class="section-heading compact"><div><span class="section-kicker">PREFERENCE SPECTRUM</span><h2>你的倾向光谱</h2></div><p>比例代表本次回答中的相对偏好，不代表能力高低。</p></div>
+        <div class="dimension-list" id="dimensionList"></div>
+      </div>
+      <div class="ai-section">
+        <div class="section-inner ai-inner">
+          <div class="ai-orb" aria-hidden="true"><i></i><span>AI</span></div>
+          <article><span class="section-kicker">PERSONALIZED SYNTHESIS</span><h2>你的个性化洞察</h2><div id="aiReport" class="ai-report"><div class="loading-line"></div><div class="loading-line short"></div></div></article>
+        </div>
+      </div>
+      <div class="report-section section-inner">
+        <div class="section-heading compact"><div><span class="section-kicker">DETAILED REPORT</span><h2>人格分析报告</h2></div></div>
+        <div class="report-grid" id="reportGrid"></div>
+      </div>
+      <div class="matches-section section-inner">
+        <div class="section-heading compact"><div><span class="section-kicker">PERSONALITY CHEMISTRY</span><h2>最佳人格匹配</h2></div><p>匹配是关系风格参考，真实关系仍取决于沟通与共同经历。</p></div>
+        <div class="match-grid" id="matchGrid"></div>
+      </div>
+      <div class="result-bottom section-inner no-print">
+        <button class="primary-button large" id="restartResultButton" type="button">重新测试<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 11M5.5 15A7 7 0 0 0 18 17.5l2-4.5"/></svg></button>
+        <a class="text-link" href="#types">探索 16 型人格</a>
+      </div>
+    </section>
+
+    <section class="view library-view" id="typesView" data-view="types" aria-labelledby="typesHeading">
+      <div class="page-intro section-inner"><span class="section-kicker">PERSONALITY LIBRARY</span><h1 id="typesHeading">16 型人格图鉴</h1><p>每一种偏好组合，都是理解世界的一种独特路径。</p></div>
+      <div class="library-tools section-inner">
+        <label class="search-field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="typeSearch" type="search" placeholder="搜索类型、名称或关键词" autocomplete="off">
+        </label>
+        <span id="typeCount">16 种人格</span>
+      </div>
+      <div class="type-groups section-inner" id="typeGroups"></div>
+      <div class="local-ranking section-inner">
+        <div class="section-heading compact"><div><span class="section-kicker">ON THIS DEVICE</span><h2>我的历史类型分布</h2></div><p>数据仅来自当前设备保存的测试记录。</p></div>
+        <div id="rankingContent"></div>
+      </div>
+    </section>
+
+    <section class="view history-view" id="historyView" data-view="history" aria-labelledby="historyHeading">
+      <div class="page-intro section-inner"><span class="section-kicker">YOUR JOURNEY</span><h1 id="historyHeading">历史测试</h1><p>观察不同阶段的自己，而不是寻找唯一不变的标签。</p></div>
+      <div class="history-toolbar section-inner"><span id="historyCount">0 次记录</span><button class="danger-text-button hidden" id="clearHistoryButton" type="button">清空历史</button></div>
+      <div class="history-list section-inner" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="section-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Mind<span>Atlas</span></span></a><p>探索偏好，而非定义边界。</p><span>© 2026 MindAtlas</span></div>
+  </footer>
+
+  <dialog class="type-dialog" id="typeDialog" aria-labelledby="dialogTitle">
+    <button class="icon-button dialog-close" id="closeTypeDialog" type="button" aria-label="关闭" title="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div id="typeDialogContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+</body>
+</html>
